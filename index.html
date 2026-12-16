@@ -7,7 +7,7 @@
     <style>
         /* CSS cơ bản cho layout */
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
             line-height: 1.6;
             color: #24292e;
             max-width: 900px;
@@ -130,6 +130,16 @@
         }
         .close:hover { opacity: 1; color: #fff; }
 
+        /* --- LANGUAGE SWITCHER --- */
+        .lang-switch { display: flex; justify-content: flex-end; gap: 6px; margin: -20px 0 16px; }
+        .lang-switch button {
+            font: inherit; font-size: 0.85em; font-weight: 600; cursor: pointer;
+            padding: 4px 12px; border-radius: 20px; border: 1px solid #c8e1ff;
+            background: #f1f8ff; color: #0366d6; transition: all 0.2s ease;
+        }
+        .lang-switch button:hover { border-color: #0366d6; }
+        .lang-switch button.active { background: #0366d6; color: #fff; border-color: #0366d6; }
+
         /* Responsive cho Mobile */
         @media (max-width: 700px) {
             body { padding: 24px 16px; }
@@ -142,94 +152,100 @@
 </head>
 <body>
 
+    <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang="en" class="active">EN</button>
+        <button type="button" data-lang="vi">VI</button>
+        <button type="button" data-lang="zh">中文</button>
+    </div>
+
     <div class="header">
         <img src="avaVest.jpg" alt="Nguyen Minh Tri">
         <div class="header-info">
             <h1>NGUYEN MINH TRI</h1>
-            <h3>AI Researcher & Software Engineer</h3>
+            <h3 data-i18n="role">AI Researcher & Software Engineer</h3>
             <div class="contact-links">
                 <a href="mailto:minhtringuyen130205@gmail.com">minhtringuyen130205@gmail.com</a>
                 <a href="https://github.com/mintii13" target="_blank">GitHub</a>
                 <a href="https://www.linkedin.com/in/minhtringuyen132/" target="_blank">LinkedIn</a>
                 <a href="https://orcid.org/0009-0007-1694-4881" target="_blank">ORCID</a>
-                <a href="https://www.youtube.com/watch?v=qMl8Wy972O8" target="_blank">Introduction</a>
+                <a href="https://www.youtube.com/watch?v=qMl8Wy972O8" target="_blank" data-i18n="intro">Introduction</a>
             </div>
         </div>
     </div>
 
     <div class="section">
-        <h2>About Me</h2>
-        <p>Final-year Software Engineering student and AI Research Assistant specializing in Deep Learning and Computer Vision. Skilled in independent research, quick to adopt new technologies, and clear in presenting complex ideas.</p>
-        <p>Passionate about Unsupervised Anomaly Detection, Spiking Neural Networks, and real-world AI.</p>
+        <h2 data-i18n="h_about">About Me</h2>
+        <p data-i18n="about1">Final-year Software Engineering student and AI Research Assistant specializing in Deep Learning and Computer Vision. Skilled in independent research, quick to adopt new technologies, and clear in presenting complex ideas.</p>
+        <p data-i18n="about2">Passionate about Unsupervised Anomaly Detection, Spiking Neural Networks, and real-world AI.</p>
     </div>
 
     <div class="section">
-        <h2>Education & Experience</h2>
+        <h2 data-i18n="h_edu">Education & Experience</h2>
         <div class="item">
-            <div class="item-title">FPT University</div>
-            <div class="item-meta">Bachelor of Information Technology | GPA: <strong>9.27/10.0 (3.88/4.0)</strong> | Oct 2023 - Jan 2027 (Expected)</div>
+            <div class="item-title" data-i18n="edu_fpt_t">FPT University</div>
+            <div class="item-meta" data-i18n="edu_fpt_m">Bachelor of Information Technology | GPA: <strong>9.27/10.0 (3.88/4.0)</strong> | Oct 2023 - Jan 2027 (Expected)</div>
         </div>
         <div class="item">
-            <div class="item-title">Experimental High School -- Ho Chi Minh City University of Education</div>
-            <div class="item-meta">Mathematics Specialized Class | 2020 - 2023</div>
-            <ul><li>Three-year average GPA: <strong>9.1/10</strong>; Grade 12 Mathematics average: <strong>10.0/10</strong>.</li></ul>
+            <div class="item-title" data-i18n="edu_hs_t">Experimental High School -- Ho Chi Minh City University of Education</div>
+            <div class="item-meta" data-i18n="edu_hs_m">Mathematics Specialized Class | 2020 - 2023</div>
+            <ul><li data-i18n="edu_hs_l">Three-year average GPA: <strong>9.1/10</strong>; Grade 12 Mathematics average: <strong>10.0/10</strong>.</li></ul>
         </div>
         <div class="item">
-            <div class="item-title">AI-Cybersecurity Lab - FPT University</div>
-            <div class="item-meta">AIC Lab Research Assistant | Oct 2024 - Present</div>
-            <ul><li>Researched Spiking Neural Networks and Unsupervised Anomaly Detection, leading to multiple publications and awards.</li></ul>
+            <div class="item-title" data-i18n="edu_aic_t">AI-Cybersecurity Lab - FPT University</div>
+            <div class="item-meta" data-i18n="edu_aic_m">AIC Lab Research Assistant | Oct 2024 - Present</div>
+            <ul><li data-i18n="edu_aic_l">Researched Spiking Neural Networks and Unsupervised Anomaly Detection, leading to multiple publications and awards.</li></ul>
         </div>
         <div class="item">
-            <div class="item-title">Quantum AI & Cyber Security Institute (QACI) - FPT Corporation</div>
-            <div class="item-meta">AI Engineer Intern (FPT Future Tech Talents Program) | Dec 2026 - Present</div>
-            <ul><li>Leading VietPDF, a PDF toolkit in the VietSoft suite, built in Rust with a spec-driven (OpenSpec) workflow.</li></ul>
+            <div class="item-title" data-i18n="edu_qaci_t">Quantum AI & Cyber Security Institute (QACI) - FPT Corporation</div>
+            <div class="item-meta" data-i18n="edu_qaci_m">AI Engineer Intern (FPT Future Tech Talents Program) | Dec 2026 - Present</div>
+            <ul><li data-i18n="edu_qaci_l">Leading VietPDF, a PDF toolkit in the VietSoft suite, built in Rust with a spec-driven (OpenSpec) workflow.</li></ul>
         </div>
         <div class="item">
-            <div class="item-title">Amazing Tech Company</div>
-            <div class="item-meta">AI Engineering Intern | Sep 2025 - Dec 2025</div>
-            <ul><li>Built a reinforcement learning application for a tank shooter game bot.</li></ul>
+            <div class="item-title" data-i18n="edu_amz_t">Amazing Tech Company</div>
+            <div class="item-meta" data-i18n="edu_amz_m">AI Engineering Intern | Sep 2025 - Dec 2025</div>
+            <ul><li data-i18n="edu_amz_l">Built a reinforcement learning application for a tank shooter game bot.</li></ul>
         </div>
     </div>
 
     <div class="section">
-        <h2>Publications</h2>
+        <h2 data-i18n="h_pub">Publications</h2>
 
-        <h3 style="color: #24292e; border-bottom: 1px dashed #eaecef; padding-bottom: 5px; margin-top: 25px;">Articles & Journals</h3>
+        <h3 style="color: #24292e; border-bottom: 1px dashed #eaecef; padding-bottom: 5px; margin-top: 25px;"><span data-i18n="h_articles">Articles & Journals</span></h3>
         <ul>
-            <li><strong>Tri, N. M.</strong>, & Ngu, H. C. V. (2026). S2AD: Statistical Spiking Neural Network for Training-Free Image Anomaly Detection via Firing Rate Deviation. <span class="paper-venue">Neurocomputing</span>. [Under review]</li>
-            <li><strong>Tri, N. M.</strong>, Duy, H. K., & Ngu, H. C. V. (2026). Reconstruction-based Unified Image Anomaly Detection via Dual Memory and Non-linear Reconstruction Loss. [Under review]</li>
+            <li><strong>Tri, N. M.</strong>, & Ngu, H. C. V. (2026). S2AD: Statistical Spiking Neural Network for Training-Free Image Anomaly Detection via Firing Rate Deviation. <span class="paper-venue">Neurocomputing</span>. <span data-i18n="under_review">[Under review]</span></li>
+            <li><strong>Tri, N. M.</strong>, Duy, H. K., & Ngu, H. C. V. (2026). Reconstruction-based Unified Image Anomaly Detection via Dual Memory and Non-linear Reconstruction Loss. <span data-i18n="under_review">[Under review]</span></li>
             <li>Duy, H. K., <strong>Tri, N. M.</strong>, & Ngu, H. C. V. (2026). Prototype-Guided Local–Global Regularization for One-for-All Anomaly Detection. <span class="paper-venue">IEEE Access</span>. <a href="https://doi.org/10.1109/ACCESS.2026.3754905" target="_blank">[Paper]</a> <a href="https://arxiv.org/abs/2606.14129" target="_blank">[arXiv]</a></li>
-            <li>Duy, H. K., Thuan, N. T., <strong>Tri, N. M.</strong>, & Ngu, H. C. V. (2026). Adaptive Noising via Analytical Gradient Feature Influence for Image Anomaly Detection. [Under review]</li>
+            <li>Duy, H. K., Thuan, N. T., <strong>Tri, N. M.</strong>, & Ngu, H. C. V. (2026). Adaptive Noising via Analytical Gradient Feature Influence for Image Anomaly Detection. <span data-i18n="under_review">[Under review]</span></li>
         </ul>
 
-        <h3 style="color: #24292e; border-bottom: 1px dashed #eaecef; padding-bottom: 5px; margin-top: 30px;">Conference Proceedings</h3>
+        <h3 style="color: #24292e; border-bottom: 1px dashed #eaecef; padding-bottom: 5px; margin-top: 30px;"><span data-i18n="h_conf">Conference Proceedings</span></h3>
         <ul>
             <li>
                 <strong>Tri, N. M.</strong>, Duy, H. K., & Ngu, H. C. V. (2026). Statistical non-linear reconstruction loss for image anomaly detection. <span class="paper-venue">30th International Conference on Knowledge-Based and Intelligent Information & Engineering Systems (KES) - rank B</span>, <em>Procedia Computer Science</em>. 
                 <a href="https://www.sciencedirect.com/science/article/pii/S1877050926034599" target="_blank">[Paper]</a>
                 <a href="https://arxiv.org/abs/2607.12866" target="_blank">[arXiv]</a>
-                <span class="toggle-btn" onclick="toggleSection('kes2026')">📄 View Certificate</span>
+                <span class="toggle-btn" onclick="toggleSection('kes2026')" data-i18n="btn_cert">📄 View Certificate</span>
                 <div id="kes2026" class="dropdown-content">
                     <img class="cert-img" src="certi_page-0001.jpg" alt="KES 2026 Certificate">
                 </div>
             </li>
             <li>
                 <strong>Tri, N. M.</strong>, & Ngu, H. C. V. (2026). Bridging ANN-to-SNN Conversion for Reconstruction-Based Image Anomaly Detection. <span class="paper-venue">11th International Conference on Big Data Analytics (ICBDA)</span>. <a href="https://doi.org/10.1109/ICBDA69616.2026.11762810" target="_blank">[Paper]</a>
-                <span class="toggle-btn" onclick="toggleSection('icbda2026')">📄 View Certificate</span>
+                <span class="toggle-btn" onclick="toggleSection('icbda2026')" data-i18n="btn_cert">📄 View Certificate</span>
                 <div id="icbda2026" class="dropdown-content">
                     <img class="cert-img" src="ICBDA2026_Certi_page-0001.jpg" alt="ICBDA 2026 Certificate">
                 </div>
             </li>
             <li>
                 <strong>Tri, N. M.</strong>, & Ngu, H. C. V. (2026). Statistically Weighted Feature Reconstruction for Image Anomaly Detection. <span class="paper-venue">3rd International Conference on AI in Systems Engineering (IC-AISE)</span>.
-                <span class="toggle-btn" onclick="toggleSection('icaise2026')">📄 View Certificate</span>
+                <span class="toggle-btn" onclick="toggleSection('icaise2026')" data-i18n="btn_cert">📄 View Certificate</span>
                 <div id="icaise2026" class="dropdown-content">
                     <img class="cert-img" src="ICAISE2026_Certi_page-0001.jpg" alt="IC-AISE 2026 Certificate">
                 </div>
             </li>
             <li>
                 <strong>Tri, N. M.</strong>, Dinh, T. Q., Khai, V. D. D., Thanh, N. C., Bao, D. Q., & Ngu, H. C. V. (2026). Evaluation and Investigation of RAG Techniques for the Vietnamese History Domain. <span class="paper-venue">1st EAI FPT International Conference on Intelligent Systems and Advanced Technologies (EAI FISAT)</span>.
-                <span class="toggle-btn" onclick="toggleSection('fisat2026')">🖼️ View Gallery</span>
+                <span class="toggle-btn" onclick="toggleSection('fisat2026')" data-i18n="btn_gallery">🖼️ View Gallery</span>
                 <div id="fisat2026" class="dropdown-content">
                     <img class="cert-img" src="Fisat-certi.jpg" alt="FISAT 2026 Certificate">
                     <img class="cert-img" src="Fisat-present.jpg" alt="FISAT 2026 Presentation">
@@ -238,7 +254,7 @@
             </li>
             <li>
                 <strong>Tri, N. M.</strong>, Khang, H. V., & Ngu, H. C. V. (2025). Unlocking the Potential of Spike-based Transformer Architecture: Investigating Spiking Neural Models for Classification Task. <span class="paper-venue">1st FPT International Conference on Emerging Trends in Computing (FETC)</span>.
-                <span class="toggle-btn" onclick="toggleSection('fetc2025')">🖼️ View Gallery</span>
+                <span class="toggle-btn" onclick="toggleSection('fetc2025')" data-i18n="btn_gallery">🖼️ View Gallery</span>
                 <div id="fetc2025" class="dropdown-content">
                     <img class="cert-img" src="certi.jpg" alt="FETC 2025 Certificate">
                     <img class="cert-img" src="fetc_background.jpg" alt="FETC 2025 Background">
@@ -246,8 +262,8 @@
                 </div>
             </li>
             <li>
-                <strong>Tri, N. M.</strong>, Quan, T. K., & Ngu, H. C. V. (2025). A New Construction Method for B+-tree Structure with GPGPU. <span class="paper-venue">10th International Conference on Big Data Analytics (ICBDA)</span>. <br><strong>Award:</strong> Best Oral Presenter <a href="https://doi.org/10.1109/ICBDA65366.2025.11211452" target="_blank">[Paper]</a>
-                <span class="toggle-btn" onclick="toggleSection('icbda2025')">🏆 View Awards</span>
+                <strong>Tri, N. M.</strong>, Quan, T. K., & Ngu, H. C. V. (2025). A New Construction Method for B+-tree Structure with GPGPU. <span class="paper-venue">10th International Conference on Big Data Analytics (ICBDA)</span>. <br><span data-i18n="best_oral"><strong>Award:</strong> Best Oral Presenter</span> <a href="https://doi.org/10.1109/ICBDA65366.2025.11211452" target="_blank">[Paper]</a>
+                <span class="toggle-btn" onclick="toggleSection('icbda2025')" data-i18n="btn_awards">🏆 View Awards</span>
                 <div id="icbda2025" class="dropdown-content">
                     <img class="cert-img" src="ICBDA2025_Certi_page-0001.jpg" alt="ICBDA 2025 Certificate">
                     <img class="cert-img" src="ICBDA2025_BestOralPresenter_page-0001.jpg" alt="ICBDA 2025 Best Oral Presenter">
@@ -259,11 +275,11 @@
     </div>
 
     <div class="section">
-        <h2>Honors & Awards</h2>
+        <h2 data-i18n="h_honors">Honors & Awards</h2>
         <ul>
             <li>
-                <strong>Champion -- National FPT Education Student Research Festival 2026:</strong> Won the highest prize as a solo researcher, competing against 108 teams nationwide in Information Technology.
-                <span class="toggle-btn" onclick="toggleSection('resfes2026')">🏆 View Moments</span>
+                <span data-i18n="honor_resfes"><strong>Champion -- National FPT Education Student Research Festival 2026:</strong> Won the highest prize as a solo researcher, competing against 108 teams nationwide in Information Technology.</span>
+                <span class="toggle-btn" onclick="toggleSection('resfes2026')" data-i18n="btn_moments">🏆 View Moments</span>
                 <div id="resfes2026" class="dropdown-content">
                     <img class="cert-img" src="Resfes_Champion.jpg" alt="ResFes Champion">
                     <img class="cert-img" src="Resfes_poster.jpg" alt="ResFes Poster Session">
@@ -271,8 +287,8 @@
                 </div>
             </li>
             <li>
-                <strong>Consolation Prize -- The 28th Student Scientific Research Award -- Euréka 2026:</strong> Competed as a solo researcher among 209 teams from 58 universities nationwide in Information Technology.
-                <span class="toggle-btn" onclick="toggleSection('eureka2026')">🏆 View Moments</span>
+                <span data-i18n="honor_eureka"><strong>Consolation Prize -- The 28th Student Scientific Research Award -- Euréka 2026:</strong> Competed as a solo researcher among 209 teams from 58 universities nationwide in Information Technology.</span>
+                <span class="toggle-btn" onclick="toggleSection('eureka2026')" data-i18n="btn_moments">🏆 View Moments</span>
                 <div id="eureka2026" class="dropdown-content">
                     <img class="cert-img" src="eureka-certi.jpg" alt="Euréka 2026 Certificate of Merit">
                     <img class="cert-img" src="eureka1.jpg" alt="Euréka 2026 with the certificate">
@@ -280,8 +296,8 @@
                 </div>
             </li>
             <li>
-                <strong>FPT University Ho Chi Minh City Scientific Research Competition:</strong> 2 First Prizes (Summer 2025, Spring 2026) and 3 Second Prizes (Fall 2024, Spring 2025, Fall 2025).
-                <span class="toggle-btn" onclick="toggleSection('resfes-uni')">🖼️ View Gallery</span>
+                <span data-i18n="honor_uni"><strong>FPT University Ho Chi Minh City Scientific Research Competition:</strong> 2 First Prizes (Summer 2025, Spring 2026) and 3 Second Prizes (Fall 2024, Spring 2025, Fall 2025).</span>
+                <span class="toggle-btn" onclick="toggleSection('resfes-uni')" data-i18n="btn_gallery">🖼️ View Gallery</span>
                 <div id="resfes-uni" class="dropdown-content">
                     <img class="cert-img" src="resfesFall24.jpg" alt="ResFes Fall 2024">
                     <img class="cert-img" src="resfesSpring25.jpg" alt="ResFes Spring 2025">
@@ -291,11 +307,11 @@
                 </div>
             </li>
             <li>
-                <strong>FPT Future Tech Talents Scholarship 2026:</strong> Selected for FPT Corporation's talent program for outstanding technology students, with a mentored internship at Quantum AI & Cyber Security Institute (QACI).
+                <span data-i18n="honor_ftt"><strong>FPT Future Tech Talents Scholarship 2026:</strong> Selected for FPT Corporation's talent program for outstanding technology students, with a mentored internship at Quantum AI & Cyber Security Institute (QACI).</span>
             </li>
              <li>
-                <strong>Top 5 Outstanding Students -- Engineering Faculty (2 times):</strong> Recognized among the top 5 students in the faculty, with semester GPAs of <strong>9.9/10</strong> (Fall 2024) and <strong>9.6/10</strong> (Summer 2026).
-                <span class="toggle-btn" onclick="toggleSection('top5')">🖼️ View Gallery</span>
+                <span data-i18n="honor_top5"><strong>Top 5 Outstanding Students -- Engineering Faculty (2 times):</strong> Recognized among the top 5 students in the faculty, with semester GPAs of <strong>9.9/10</strong> (Fall 2024) and <strong>9.6/10</strong> (Summer 2026).</span>
+                <span class="toggle-btn" onclick="toggleSection('top5')" data-i18n="btn_gallery">🖼️ View Gallery</span>
                 <div id="top5" class="dropdown-content">
                     <img class="cert-img" src="top5_background.jpg" alt="Top 5 Engineering Fall 2024">
                     <img class="cert-img" src="top5_Summer2026.jpg" alt="Top 5 Engineering Summer 2026">
@@ -303,8 +319,8 @@
                 </div>
             </li>
             <li>
-                <strong>Top 100 Students (5 Semesters, including 4 Consecutive):</strong> Consistently ranked in the elite Top 100 students across the entire FPT University HCMC campus for academic excellence and outstanding contributions (Spring 2024 -- Spring 2025, Summer 2026).
-                <span class="toggle-btn" onclick="toggleSection('top100')">🖼️ View Gallery</span>
+                <span data-i18n="honor_top100"><strong>Top 100 Students (5 Semesters, including 4 Consecutive):</strong> Consistently ranked in the elite Top 100 students across the entire FPT University HCMC campus for academic excellence and outstanding contributions (Spring 2024 -- Spring 2025, Summer 2026).</span>
+                <span class="toggle-btn" onclick="toggleSection('top100')" data-i18n="btn_gallery">🖼️ View Gallery</span>
                 <div id="top100" class="dropdown-content">
                     <img class="cert-img" src="top100_Spring2024.png" alt="Top 100 Spring 2024">
                     <img class="cert-img" src="top100_Summer2024.png" alt="Top 100 Summer 2024">
@@ -312,8 +328,8 @@
                 </div>
             </li>
             <li>
-                <strong>Third Prize -- Ho Chi Minh City Excellent Student Competition in Mathematics (Grade 12, 2023).</strong>
-                <span class="toggle-btn" onclick="toggleSection('mathPrize')">📄 View Certificate</span>
+                <span data-i18n="honor_math"><strong>Third Prize -- Ho Chi Minh City Excellent Student Competition in Mathematics (Grade 12, 2023).</strong></span>
+                <span class="toggle-btn" onclick="toggleSection('mathPrize')" data-i18n="btn_cert">📄 View Certificate</span>
                 <div id="mathPrize" class="dropdown-content">
                     <img class="cert-img" src="thirdPrizeMath.jpg" alt="Third Prize Mathematics Certificate">
                 </div>
@@ -322,42 +338,42 @@
     </div>
 
     <div class="section">
-        <h2>Projects</h2>
+        <h2 data-i18n="h_projects">Projects</h2>
         <div class="item">
-            <div class="item-title">History Talk</div>
-            <div class="item-meta">Project Leader & AI Tech Lead | Jan 2026 - April 2026</div>
+            <div class="item-title" data-i18n="p_ht_t">History Talk</div>
+            <div class="item-meta" data-i18n="p_ht_m">Project Leader & AI Tech Lead | Jan 2026 - April 2026</div>
             <ul>
-                <li>Conceived and led an ed-tech solution designed to transform passive history learning into an active, engaging experience for students through personalized interactive AI conversations.</li>
-                <li>Architected the Retrieval-Augmented Generation (RAG) pipeline and engineered the AI prompt mechanism to guarantee historical precision while minimizing model hallucinations.</li>
-                <li>Managed the deployment of the dedicated AI Server, ensuring high availability and seamless data streaming to back-end and front-end applications.</li>
+                <li data-i18n="p_ht_1">Conceived and led an ed-tech solution designed to transform passive history learning into an active, engaging experience for students through personalized interactive AI conversations.</li>
+                <li data-i18n="p_ht_2">Architected the Retrieval-Augmented Generation (RAG) pipeline and engineered the AI prompt mechanism to guarantee historical precision while minimizing model hallucinations.</li>
+                <li data-i18n="p_ht_3">Managed the deployment of the dedicated AI Server, ensuring high availability and seamless data streaming to back-end and front-end applications.</li>
             </ul>
         </div>
         <div class="item">
-            <div class="item-title">Gender Healthy Service Management System</div>
-            <div class="item-meta">Backend Developer & Scrum Master | June 2025 - Aug 2025</div>
+            <div class="item-title" data-i18n="p_gh_t">Gender Healthy Service Management System</div>
+            <div class="item-meta" data-i18n="p_gh_m">Backend Developer & Scrum Master | June 2025 - Aug 2025</div>
             <ul>
-                <li>Served as Scrum Master for a team of 4, facilitating progress tracking, agile rituals, and maintaining system lifecycle alignment.</li>
-                <li>Designed the relational database structure, engineered the Entity-Relationship Diagrams (ERD), Use Case diagrams, and compiled the comprehensive Software Requirement Specification (SRS) document.</li>
-                <li>Built a scalable server using Express.js with TypeScript and successfully implemented feature integrations including Google Meet, Google Calendar APIs, and MoMo Payment gateway.</li>
+                <li data-i18n="p_gh_1">Served as Scrum Master for a team of 4, facilitating progress tracking, agile rituals, and maintaining system lifecycle alignment.</li>
+                <li data-i18n="p_gh_2">Designed the relational database structure, engineered the Entity-Relationship Diagrams (ERD), Use Case diagrams, and compiled the comprehensive Software Requirement Specification (SRS) document.</li>
+                <li data-i18n="p_gh_3">Built a scalable server using Express.js with TypeScript and successfully implemented feature integrations including Google Meet, Google Calendar APIs, and MoMo Payment gateway.</li>
             </ul>
         </div>
         <div class="item">
-            <div class="item-title">Kindness Fieldtrip</div>
-            <div class="item-meta">Project Organizer & Leader | Jan 2024 - April 2024</div>
+            <div class="item-title" data-i18n="p_kf_t">Kindness Fieldtrip</div>
+            <div class="item-meta" data-i18n="p_kf_m">Project Organizer & Leader | Jan 2024 - April 2024</div>
             <ul>
-                <li>Led a student charity campaign, successfully raising over 20,000,000 VND through fundraising events.</li>
-                <li>Organized a comprehensive volunteering trip to the SOS Children's Village, coordinating donation distribution, recreational games, and emotional support activities for orphaned children.</li>
+                <li data-i18n="p_kf_1">Led a student charity campaign, successfully raising over 20,000,000 VND through fundraising events.</li>
+                <li data-i18n="p_kf_2">Organized a comprehensive volunteering trip to the SOS Children's Village, coordinating donation distribution, recreational games, and emotional support activities for orphaned children.</li>
             </ul>
         </div>
     </div>
 
     <div class="section">
-        <h2>Skills</h2>
+        <h2 data-i18n="h_skills">Skills</h2>
         <ul>
-            <li><strong>Research Interests:</strong> Deep Learning, Unsupervised Anomaly Detection, Computer Vision, Spiking Neural Networks</li>
-            <li><strong>Programming Languages:</strong> Python, Java, TypeScript, JavaScript, SQL, PostgreSQL, MongoDB</li>
-            <li><strong>Frameworks & Tools:</strong> PyTorch, Express.js, React JS, Git/GitHub, Docker, Linux</li>
-            <li><strong>Languages:</strong> Vietnamese (Native), English (IELTS 7.0)</li>
+            <li data-i18n="skill_1"><strong>Research Interests:</strong> Deep Learning, Unsupervised Anomaly Detection, Computer Vision, Spiking Neural Networks</li>
+            <li data-i18n="skill_2"><strong>Programming Languages:</strong> Python, Java, TypeScript, JavaScript, SQL, PostgreSQL, MongoDB</li>
+            <li data-i18n="skill_3"><strong>Frameworks & Tools:</strong> PyTorch, Express.js, React JS, Git/GitHub, Docker, Linux</li>
+            <li data-i18n="skill_4"><strong>Languages:</strong> Vietnamese (Native), English (IELTS 7.0)</li>
         </ul>
     </div>
 
@@ -399,6 +415,158 @@
                 modal.style.display = "none";
             }
         }
+
+        // ===== ĐA NGÔN NGỮ (EN mặc định / VI / ZH) =====
+        var I18N = {
+            vi: {
+                _title: "Nguyen Minh Tri | Sinh viên nghiên cứu",
+                role: "Nhà nghiên cứu AI & Kỹ sư phần mềm",
+                intro: "Video giới thiệu",
+                h_about: "Giới thiệu",
+                about1: "Sinh viên năm cuối ngành Kỹ thuật phần mềm và Trợ lý nghiên cứu AI, chuyên về Học sâu (Deep Learning) và Thị giác máy tính (Computer Vision). Có khả năng nghiên cứu độc lập, tiếp thu nhanh công nghệ mới và trình bày rõ ràng những ý tưởng phức tạp.",
+                about2: "Đam mê Phát hiện bất thường không giám sát (Unsupervised Anomaly Detection), Mạng nơ-ron xung (Spiking Neural Networks) và AI ứng dụng vào thực tế.",
+                h_edu: "Học vấn & Kinh nghiệm",
+                edu_fpt_t: "Trường Đại học FPT",
+                edu_fpt_m: "Cử nhân Công nghệ Thông tin | GPA: <strong>9.27/10.0 (3.88/4.0)</strong> | 10/2023 - 01/2027 (Dự kiến)",
+                edu_hs_t: "Trường Trung học Thực hành -- Trường Đại học Sư phạm TP. Hồ Chí Minh",
+                edu_hs_m: "Lớp chuyên Toán | 2020 - 2023",
+                edu_hs_l: "Điểm trung bình 3 năm: <strong>9.1/10</strong>; điểm trung bình môn Toán lớp 12: <strong>10.0/10</strong>.",
+                edu_aic_t: "Phòng thí nghiệm AI-Cybersecurity (AIC Lab) - Trường Đại học FPT",
+                edu_aic_m: "Trợ lý nghiên cứu tại AIC Lab | 10/2024 - Hiện tại",
+                edu_aic_l: "Nghiên cứu Mạng nơ-ron xung và Phát hiện bất thường không giám sát, đạt được nhiều công bố khoa học và giải thưởng.",
+                edu_qaci_t: "Viện Quantum AI & An ninh mạng (QACI) - Tập đoàn FPT",
+                edu_qaci_m: "Thực tập sinh Kỹ sư AI (Chương trình FPT Future Tech Talents) | 12/2026 - Hiện tại",
+                edu_qaci_l: "Dẫn dắt VietPDF, bộ công cụ PDF thuộc hệ sinh thái VietSoft, được phát triển bằng Rust theo quy trình hướng đặc tả (OpenSpec).",
+                edu_amz_t: "Công ty Amazing Tech",
+                edu_amz_m: "Thực tập sinh Kỹ sư AI | 09/2025 - 12/2025",
+                edu_amz_l: "Xây dựng ứng dụng học tăng cường (Reinforcement Learning) cho bot trong trò chơi bắn xe tăng.",
+                h_pub: "Công bố khoa học",
+                h_articles: "Bài báo & Tạp chí",
+                h_conf: "Kỷ yếu hội nghị",
+                under_review: "[Đang phản biện]",
+                best_oral: "<strong>Giải thưởng:</strong> Báo cáo viên xuất sắc (Best Oral Presenter)",
+                btn_cert: "📄 Xem chứng nhận",
+                btn_gallery: "🖼️ Xem hình ảnh",
+                btn_awards: "🏆 Xem giải thưởng",
+                btn_moments: "🏆 Xem khoảnh khắc",
+                h_honors: "Thành tích & Giải thưởng",
+                honor_resfes: "<strong>Quán quân -- Ngày hội Sinh viên Nghiên cứu Khoa học toàn quốc của Tổ chức Giáo dục FPT 2026:</strong> Giành giải cao nhất với tư cách nghiên cứu độc lập, cạnh tranh cùng 108 đội trên toàn quốc ở lĩnh vực Công nghệ Thông tin.",
+                honor_eureka: "<strong>Giải Khuyến khích -- Giải thưởng Sinh viên Nghiên cứu Khoa học Euréka lần thứ 28 năm 2026:</strong> Tham gia với tư cách nghiên cứu độc lập giữa 209 đội đến từ 58 trường đại học trên cả nước ở lĩnh vực Công nghệ Thông tin.",
+                honor_uni: "<strong>Cuộc thi Nghiên cứu Khoa học Trường Đại học FPT TP. Hồ Chí Minh:</strong> 2 giải Nhất (Summer 2025, Spring 2026) và 3 giải Nhì (Fall 2024, Spring 2025, Fall 2025).",
+                honor_ftt: "<strong>Học bổng FPT Future Tech Talents 2026:</strong> Được chọn vào chương trình tài năng của Tập đoàn FPT dành cho sinh viên công nghệ xuất sắc, kèm kỳ thực tập có người hướng dẫn tại Viện Quantum AI & An ninh mạng (QACI).",
+                honor_top5: "<strong>Top 5 Sinh viên xuất sắc -- Khoa Kỹ thuật (2 lần):</strong> Được vinh danh trong top 5 sinh viên của khoa, với điểm trung bình học kỳ <strong>9.9/10</strong> (Fall 2024) và <strong>9.6/10</strong> (Summer 2026).",
+                honor_top100: "<strong>Top 100 Sinh viên tiêu biểu (5 học kỳ, trong đó 4 học kỳ liên tiếp):</strong> Liên tục nằm trong Top 100 sinh viên tiêu biểu toàn Trường Đại học FPT cơ sở TP.HCM nhờ thành tích học tập xuất sắc và nhiều đóng góp nổi bật (Spring 2024 -- Spring 2025, Summer 2026).",
+                honor_math: "<strong>Giải Ba -- Kỳ thi Học sinh giỏi Thành phố Hồ Chí Minh môn Toán (Lớp 12, 2023).</strong>",
+                h_projects: "Dự án",
+                p_ht_m: "Trưởng dự án & Trưởng nhóm kỹ thuật AI | 01/2026 - 04/2026",
+                p_ht_1: "Lên ý tưởng và dẫn dắt một giải pháp công nghệ giáo dục, biến việc học lịch sử thụ động thành trải nghiệm chủ động, hấp dẫn thông qua các cuộc hội thoại AI tương tác được cá nhân hóa.",
+                p_ht_2: "Thiết kế kiến trúc pipeline Retrieval-Augmented Generation (RAG) và xây dựng cơ chế prompt cho AI nhằm đảm bảo độ chính xác về lịch sử, đồng thời giảm thiểu hiện tượng ảo giác (hallucination) của mô hình.",
+                p_ht_3: "Quản lý việc triển khai máy chủ AI chuyên dụng, đảm bảo tính sẵn sàng cao và truyền dữ liệu liền mạch đến các ứng dụng back-end và front-end.",
+                p_gh_m: "Lập trình viên Backend & Scrum Master | 06/2025 - 08/2025",
+                p_gh_1: "Đảm nhận vai trò Scrum Master cho nhóm 4 người: theo dõi tiến độ, điều phối các hoạt động Agile và đảm bảo sự nhất quán trong vòng đời hệ thống.",
+                p_gh_2: "Thiết kế cấu trúc cơ sở dữ liệu quan hệ, xây dựng sơ đồ thực thể - liên kết (ERD), sơ đồ Use Case và biên soạn đầy đủ tài liệu Đặc tả Yêu cầu Phần mềm (SRS).",
+                p_gh_3: "Xây dựng máy chủ có khả năng mở rộng bằng Express.js với TypeScript và tích hợp thành công các tính năng Google Meet, Google Calendar API và cổng thanh toán MoMo.",
+                p_kf_m: "Người tổ chức & Trưởng dự án | 01/2024 - 04/2024",
+                p_kf_1: "Dẫn dắt chiến dịch thiện nguyện của sinh viên, gây quỹ thành công hơn 20.000.000 VNĐ thông qua các sự kiện gây quỹ.",
+                p_kf_2: "Tổ chức chuyến đi tình nguyện đến Làng trẻ em SOS, điều phối việc trao quà, các trò chơi giải trí và hoạt động hỗ trợ tinh thần cho các em nhỏ mồ côi.",
+                h_skills: "Kỹ năng",
+                skill_1: "<strong>Lĩnh vực nghiên cứu:</strong> Học sâu, Phát hiện bất thường không giám sát, Thị giác máy tính, Mạng nơ-ron xung",
+                skill_2: "<strong>Ngôn ngữ lập trình:</strong> Python, Java, TypeScript, JavaScript, SQL, PostgreSQL, MongoDB",
+                skill_3: "<strong>Framework & Công cụ:</strong> PyTorch, Express.js, React JS, Git/GitHub, Docker, Linux",
+                skill_4: "<strong>Ngoại ngữ:</strong> Tiếng Việt (bản ngữ), Tiếng Anh (IELTS 7.0)"
+            },
+            zh: {
+                _title: "Nguyen Minh Tri | 学生研究员",
+                role: "AI 研究员 & 软件工程师",
+                intro: "自我介绍视频",
+                h_about: "关于我",
+                about1: "软件工程专业大四学生，AI 研究助理，专注于深度学习与计算机视觉。具备独立科研能力，能快速掌握新技术，并善于清晰地阐述复杂概念。",
+                about2: "热衷于无监督异常检测、脉冲神经网络（SNN）以及面向真实场景的人工智能应用。",
+                h_edu: "教育与经历",
+                edu_fpt_t: "FPT 大学",
+                edu_fpt_m: "信息技术学士 | GPA：<strong>9.27/10.0 (3.88/4.0)</strong> | 2023年10月 - 2027年1月（预计）",
+                edu_hs_t: "胡志明市师范大学附属实验高中",
+                edu_hs_m: "数学专业班 | 2020 - 2023",
+                edu_hs_l: "三年平均成绩：<strong>9.1/10</strong>；高三数学平均成绩：<strong>10.0/10</strong>。",
+                edu_aic_t: "FPT 大学 AI 与网络安全实验室（AIC Lab）",
+                edu_aic_m: "AIC 实验室研究助理 | 2024年10月 - 至今",
+                edu_aic_l: "研究脉冲神经网络与无监督异常检测，已发表多篇论文并获得多项奖项。",
+                edu_qaci_t: "FPT 集团量子人工智能与网络安全研究院（QACI）",
+                edu_qaci_m: "AI 工程师实习生（FPT Future Tech Talents 项目）| 2026年12月 - 至今",
+                edu_qaci_l: "负责 VietSoft 套件中的 PDF 工具包 VietPDF，采用 Rust 开发，遵循规范驱动（OpenSpec）的工作流程。",
+                edu_amz_t: "Amazing Tech 公司",
+                edu_amz_m: "AI 工程实习生 | 2025年9月 - 2025年12月",
+                edu_amz_l: "为坦克射击游戏开发了基于强化学习的游戏机器人。",
+                h_pub: "学术成果",
+                h_articles: "期刊论文",
+                h_conf: "会议论文",
+                under_review: "[审稿中]",
+                best_oral: "<strong>奖项：</strong>最佳口头报告奖（Best Oral Presenter）",
+                btn_cert: "📄 查看证书",
+                btn_gallery: "🖼️ 查看相册",
+                btn_awards: "🏆 查看奖项",
+                btn_moments: "🏆 精彩瞬间",
+                h_honors: "荣誉与奖项",
+                honor_resfes: "<strong>冠军 -- 2026 年 FPT 教育集团全国学生科研节：</strong>以个人研究者身份参赛，在信息技术领域与全国 108 支队伍同台竞争，荣获最高奖项。",
+                honor_eureka: "<strong>鼓励奖 -- 第 28 届 Euréka 学生科研奖（2026）：</strong>以个人研究者身份参赛，在信息技术领域与来自全国 58 所高校的 209 支队伍同台竞争。",
+                honor_uni: "<strong>FPT 大学胡志明市校区科研竞赛：</strong>2 次一等奖（2025 夏季学期、2026 春季学期）和 3 次二等奖（2024 秋季学期、2025 春季学期、2025 秋季学期）。",
+                honor_ftt: "<strong>2026 年 FPT Future Tech Talents 奖学金：</strong>入选 FPT 集团面向优秀科技专业学生的人才计划，并在量子人工智能与网络安全研究院（QACI）进行有导师指导的实习。",
+                honor_top5: "<strong>工程学院前 5 名优秀学生（2 次）：</strong>位列学院前 5 名，学期 GPA 分别为 <strong>9.9/10</strong>（2024 秋季学期）和 <strong>9.6/10</strong>（2026 夏季学期）。",
+                honor_top100: "<strong>全校百佳学生（5 个学期，其中连续 4 个学期）：</strong>凭借优异的学业成绩和突出贡献，多次跻身 FPT 大学胡志明市校区全校前 100 名优秀学生（2024 春季学期 -- 2025 春季学期、2026 夏季学期）。",
+                honor_math: "<strong>三等奖 -- 胡志明市高中数学优秀学生竞赛（高三，2023）。</strong>",
+                h_projects: "项目经历",
+                p_ht_m: "项目负责人 & AI 技术负责人 | 2026年1月 - 2026年4月",
+                p_ht_1: "构思并主导一款教育科技产品，通过个性化的交互式 AI 对话，将被动的历史学习转变为主动、有趣的学习体验。",
+                p_ht_2: "设计检索增强生成（RAG）流水线架构，并构建 AI 提示词机制，确保历史内容的准确性，最大限度减少模型幻觉。",
+                p_ht_3: "负责专用 AI 服务器的部署，保障高可用性，并向后端和前端应用提供流畅的数据流传输。",
+                p_gh_m: "后端开发 & Scrum Master | 2025年6月 - 2025年8月",
+                p_gh_1: "担任 4 人团队的 Scrum Master，负责进度跟踪、组织敏捷活动，并确保系统生命周期各环节协调一致。",
+                p_gh_2: "设计关系型数据库结构，绘制实体关系图（ERD）和用例图，并编写完整的软件需求规格说明书（SRS）。",
+                p_gh_3: "使用 Express.js 与 TypeScript 构建可扩展的服务器，并成功集成 Google Meet、Google Calendar API 以及 MoMo 支付网关等功能。",
+                p_kf_m: "项目组织者 & 负责人 | 2024年1月 - 2024年4月",
+                p_kf_1: "带领学生公益活动，通过多场募捐活动成功筹集超过 20,000,000 越南盾。",
+                p_kf_2: "组织前往 SOS 儿童村的志愿者之旅，统筹物资捐赠、娱乐游戏及情感陪伴活动，关爱孤儿。",
+                h_skills: "技能",
+                skill_1: "<strong>研究方向：</strong>深度学习、无监督异常检测、计算机视觉、脉冲神经网络",
+                skill_2: "<strong>编程语言：</strong>Python, Java, TypeScript, JavaScript, SQL, PostgreSQL, MongoDB",
+                skill_3: "<strong>框架与工具：</strong>PyTorch, Express.js, React JS, Git/GitHub, Docker, Linux",
+                skill_4: "<strong>语言：</strong>越南语（母语）、英语（雅思 7.0）"
+            }
+        };
+        var HTML_LANG = { en: "en", vi: "vi", zh: "zh-CN" };
+        var i18nEls = document.querySelectorAll("[data-i18n]");
+        // Lưu bản tiếng Anh gốc trong HTML làm mặc định
+        for (var k = 0; k < i18nEls.length; k++) { i18nEls[k].dataset.en = i18nEls[k].innerHTML; }
+        var titleEn = document.title;
+
+        function setLang(lang) {
+            if (!HTML_LANG[lang]) lang = "en";
+            var dict = I18N[lang] || {};
+            for (var k = 0; k < i18nEls.length; k++) {
+                var el = i18nEls[k], key = el.getAttribute("data-i18n");
+                el.innerHTML = dict[key] !== undefined ? dict[key] : el.dataset.en;
+            }
+            document.title = dict._title || titleEn;
+            document.documentElement.lang = HTML_LANG[lang];
+            var btns = document.querySelectorAll(".lang-switch button");
+            for (var b = 0; b < btns.length; b++) {
+                btns[b].classList.toggle("active", btns[b].getAttribute("data-lang") === lang);
+            }
+            try { localStorage.setItem("lang", lang); } catch (e) {}
+        }
+
+        var langBtns = document.querySelectorAll(".lang-switch button");
+        for (var b = 0; b < langBtns.length; b++) {
+            langBtns[b].onclick = function() { setLang(this.getAttribute("data-lang")); };
+        }
+
+        // Ưu tiên ?lang=vi|zh|en trên URL, sau đó là lựa chọn đã lưu, mặc định tiếng Anh
+        var startLang = "en";
+        try {
+            var urlLang = new URLSearchParams(location.search).get("lang");
+            startLang = urlLang || localStorage.getItem("lang") || "en";
+        } catch (e) {}
+        if (startLang !== "en") setLang(startLang);
     </script>
 </body>
 </html>
